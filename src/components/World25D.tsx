@@ -4,10 +4,12 @@ import {
   ChevronRight,
   Compass,
   Heart,
+  Moon,
   Volume2,
   VolumeX,
   Share2,
   Sparkles,
+  Sun,
 } from 'lucide-react';
 import {
   GuestWish,
@@ -31,9 +33,11 @@ import {
   NoticeBoardSprite,
   OasisPalmSprite,
   RedMushroomSprite,
+  VillageFenceAndFlowers,
   WeddingEaselSprite,
 } from './sprites/PixelWorldArt';
-import { oasisAudio } from '../utils/audioEngine';
+import { DaytimeVillageBackdrop } from './sprites/DaytimeVillageBackdrop';
+import { oasisAudio, TimeTheme } from '../utils/audioEngine';
 import { PixelGamerText } from './PixelGamerText';
 
 interface World25DProps {
@@ -44,6 +48,8 @@ interface World25DProps {
   wishes: GuestWish[];
   isPlayingMusic: boolean;
   onToggleMusic: () => void;
+  timeTheme: TimeTheme;
+  onToggleTimeTheme: () => void;
   enable25DTilt: boolean;
   isPhoneFrame: boolean;
   isInteractive: boolean;
@@ -59,10 +65,13 @@ export const World25D: React.FC<World25DProps> = ({
   wishes,
   isPlayingMusic,
   onToggleMusic,
+  timeTheme,
+  onToggleTimeTheme,
   enable25DTilt,
   isPhoneFrame,
   isInteractive,
 }) => {
+  const isDay = timeTheme === 'day';
   const stageRef = useRef<HTMLDivElement | null>(null);
   const scrollerRef = useRef<HTMLDivElement | null>(null);
 
@@ -270,7 +279,9 @@ export const World25D: React.FC<World25DProps> = ({
         handlePointerUp();
         setCameraTilt({ rx: 0, ry: 0 });
       }}
-      className="relative w-full h-full overflow-clip select-none bg-[#10242F]"
+      className={`relative w-full h-full overflow-clip select-none transition-colors duration-500 ${
+        isDay ? 'bg-[#6BCBF0]' : 'bg-[#10242F]'
+      }`}
     >
       {/* Hidden native vertical scroll driver for silky mobile touch scrolling */}
       <div
@@ -292,7 +303,7 @@ export const World25D: React.FC<World25DProps> = ({
             : 'none',
         }}
       >
-        {/* Z-LAYER 0: Far Twilight Arabian Oasis Panorama (0.16x parallax) */}
+        {/* Z-LAYER 0: Far Panorama (0.16x parallax) — Day Village vs Night Arabian Oasis */}
         <div
           className="absolute inset-y-0 left-0 will-change-transform"
           style={{
@@ -300,17 +311,25 @@ export const World25D: React.FC<World25DProps> = ({
             transform: `translate3d(${-cameraX * 0.16}px, 0, -90px) scale(1.12)`,
           }}
         >
-          <img
-            src="./assets/images/world-bg-oasis.jpg"
-            alt="Arabian Oasis Sky"
-            className="w-full h-full object-cover object-center pixelated brightness-95"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0C1F2B]/35 via-transparent to-[#0D212B]/65" />
+          {isDay ? (
+            <DaytimeVillageBackdrop width={Math.max(stageWidth * 1.65, 1920)} />
+          ) : (
+            <>
+              <img
+                src="./assets/images/world-bg-oasis.jpg"
+                alt="Arabian Oasis Sky"
+                className="w-full h-full object-cover object-center pixelated brightness-95"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-[#0C1F2B]/35 via-transparent to-[#0D212B]/65" />
+            </>
+          )}
         </div>
 
-        {/* Z-LAYER 1: Mid-Distance Misty Trees & Oasis Palm Silhouettes (0.42x parallax) */}
+        {/* Z-LAYER 1: Mid-Distance Trees & Oasis Palm Silhouettes (0.42x parallax) */}
         <div
-          className="absolute inset-x-0 bottom-[175px] h-[250px] will-change-transform opacity-65"
+          className={`absolute inset-x-0 bottom-[175px] h-[250px] will-change-transform ${
+            isDay ? 'opacity-80' : 'opacity-65'
+          }`}
           style={{
             width: WORLD_WIDTH * 0.72,
             transform: `translate3d(${-cameraX * 0.42}px, 0, -35px)`,
@@ -319,34 +338,58 @@ export const World25D: React.FC<World25DProps> = ({
           {[140, 460, 820, 1180, 1520, 1890].map((px, i) => (
             <div key={px} className="absolute bottom-0" style={{ left: px }}>
               {i % 2 === 0 ? (
-                <BirchTreeSprite variant="medium" className="w-16 h-24 brightness-50" />
+                <BirchTreeSprite
+                  variant="medium"
+                  className={`w-16 h-24 ${isDay ? 'brightness-95 saturate-110' : 'brightness-50'}`}
+                />
               ) : (
-                <OasisPalmSprite className="w-20 h-28 brightness-50" />
+                <OasisPalmSprite
+                  className={`w-20 h-28 ${isDay ? 'brightness-95 saturate-110' : 'brightness-50'}`}
+                />
               )}
             </div>
           ))}
         </div>
 
-        {/* Mid-depth golden drifting fireflies */}
+        {/* Mid-depth atmospheric particles: Daytime Blossom Petals vs Night Fireflies */}
         <div className="absolute inset-0 overflow-hidden">
           {fireflies
             .filter((f) => f.depth === 'mid')
-            .map((f) => (
-              <span
-                key={f.id}
-                className="absolute rounded-full bg-[#FFE28A] shadow-[0_0_10px_#FFBE4D] animate-firefly"
-                style={
-                  {
-                    left: f.left,
-                    top: f.top,
-                    width: f.size,
-                    height: f.size,
-                    '--dur': f.dur,
-                    '--delay': f.delay,
-                  } as React.CSSProperties
-                }
-              />
-            ))}
+            .map((f) =>
+              isDay ? (
+                <span
+                  key={f.id}
+                  className="absolute rounded-sm animate-petal"
+                  style={
+                    {
+                      left: f.left,
+                      top: f.top,
+                      width: f.size + 2,
+                      height: f.size,
+                      backgroundColor: f.id % 4 === 0 ? '#FFE680' : '#FFF4F7',
+                      boxShadow: '0 1px 4px rgba(255,255,255,0.65)',
+                      '--dur': f.dur,
+                      '--delay': f.delay,
+                    } as React.CSSProperties
+                  }
+                />
+              ) : (
+                <span
+                  key={f.id}
+                  className="absolute rounded-full bg-[#FFE28A] shadow-[0_0_10px_#FFBE4D] animate-firefly"
+                  style={
+                    {
+                      left: f.left,
+                      top: f.top,
+                      width: f.size,
+                      height: f.size,
+                      '--dur': f.dur,
+                      '--delay': f.delay,
+                    } as React.CSSProperties
+                  }
+                />
+              )
+            )}
         </div>
 
         {/* Z-LAYER 2: MAIN INTERACTIVE 2.5D HARVEST MOON × ARABIC STAGE (1.0x speed) */}
@@ -358,28 +401,40 @@ export const World25D: React.FC<World25DProps> = ({
             transform: `translate3d(${-cameraX}px, 0, 0px)`,
           }}
         >
-          {/* Floating String of Glowing Arabian Fanoos Lanterns overhead */}
+          {/* Overhead Arabian Fanoos Lanterns (glowing amber at night, crisp golden brass by day) */}
           <div className="absolute bottom-[360px] left-0 right-0 flex justify-around pointer-events-none px-12">
             {[260, 620, 1020, 1420, 1840, 2240, 2660].map((lx, idx) => (
               <div
                 key={lx}
-                className="absolute animate-lantern"
+                className={`absolute ${isDay ? '' : 'animate-lantern'}`}
                 style={{ left: lx, top: idx % 2 === 0 ? 0 : 14 }}
               >
-                <div
-                  className="absolute -inset-6 rounded-full pointer-events-none"
-                  style={{
-                    background:
-                      'radial-gradient(circle, rgba(255,209,102,0.34) 0%, transparent 70%)',
-                  }}
-                />
+                {!isDay && (
+                  <div
+                    className="absolute -inset-6 rounded-full pointer-events-none"
+                    style={{
+                      background:
+                        'radial-gradient(circle, rgba(255,209,102,0.34) 0%, transparent 70%)',
+                    }}
+                  />
+                )}
                 <FanoosLanternSprite className="w-6 h-10 relative z-10" />
               </div>
             ))}
           </div>
 
-          {/* === STAGE SCENERY PROPS (Birch Trees, Oasis Palms, Mushrooms, Cottage, Pavilion) === */}
-          <div className="absolute bottom-[174px] inset-x-0 h-[340px]">
+          {/* === STAGE SCENERY PROPS (Birch Trees, Oasis Palms, Fence & Flowers, Cottage, Pavilion) === */}
+          <div
+            className={`absolute bottom-[174px] inset-x-0 h-[340px] transition-[filter] duration-500 ${
+              isDay ? 'brightness-108 saturate-112' : ''
+            }`}
+          >
+            {/* Daytime Harvest Moon Wooden Village Fence & Wildflowers */}
+            {isDay && (
+              <div className="absolute bottom-0 left-0 right-0 z-0 opacity-95">
+                <VillageFenceAndFlowers worldWidth={WORLD_WIDTH} />
+              </div>
+            )}
             {/* Left Starter Zone: Birch Trees + Harvest Moon Arabesque Cottage */}
             <BirchTreeSprite variant="tall" className="absolute bottom-0 left-[55px] w-24 h-40" />
             <ArabianCottageSprite className="absolute bottom-0 left-[145px] w-[185px] h-[162px] drop-shadow-[0_12px_18px_rgba(0,0,0,0.6)]" />
@@ -593,33 +648,52 @@ export const World25D: React.FC<World25DProps> = ({
 
           {/* === MULTI-LEVEL CUTAWAY MOSSY EARTH DIORAMA FLOOR (Image 1 Signature!) === */}
           <div className="absolute bottom-0 left-0 right-0 z-20">
-            <MossyDioramaGround worldWidth={WORLD_WIDTH} />
+            <MossyDioramaGround worldWidth={WORLD_WIDTH} isDay={isDay} />
           </div>
         </div>
 
-        {/* Z-LAYER 3: Foreground Depth Parallax Fireflies & Vines (1.28x speed) */}
+        {/* Z-LAYER 3: Foreground Depth Parallax Particles (Petals by Day, Fireflies by Night) */}
         <div
           className="absolute inset-0 pointer-events-none overflow-hidden"
           style={{ transform: 'translateZ(35px)' }}
         >
           {fireflies
             .filter((f) => f.depth === 'front')
-            .map((f) => (
-              <span
-                key={f.id}
-                className="absolute rounded-full bg-[#FFF0B3] shadow-[0_0_14px_#FFD166] animate-firefly"
-                style={
-                  {
-                    left: f.left,
-                    top: f.top,
-                    width: f.size + 1,
-                    height: f.size + 1,
-                    '--dur': f.dur,
-                    '--delay': f.delay,
-                  } as React.CSSProperties
-                }
-              />
-            ))}
+            .map((f) =>
+              isDay ? (
+                <span
+                  key={f.id}
+                  className="absolute rounded-sm animate-petal"
+                  style={
+                    {
+                      left: f.left,
+                      top: f.top,
+                      width: f.size + 3,
+                      height: f.size + 1,
+                      backgroundColor: f.id % 3 === 0 ? '#FFE885' : '#FFFFFF',
+                      boxShadow: '0 2px 6px rgba(255,244,210,0.75)',
+                      '--dur': f.dur,
+                      '--delay': f.delay,
+                    } as React.CSSProperties
+                  }
+                />
+              ) : (
+                <span
+                  key={f.id}
+                  className="absolute rounded-full bg-[#FFF0B3] shadow-[0_0_14px_#FFD166] animate-firefly"
+                  style={
+                    {
+                      left: f.left,
+                      top: f.top,
+                      width: f.size + 1,
+                      height: f.size + 1,
+                      '--dur': f.dur,
+                      '--delay': f.delay,
+                    } as React.CSSProperties
+                  }
+                />
+              )
+            )}
         </div>
       </div>
       </div>
@@ -627,23 +701,44 @@ export const World25D: React.FC<World25DProps> = ({
       {/* === FIXED IN-STAGE HUD CONTROLS (PINNED OUTSIDE 3D/SCROLL LAYER!) === */}
       {isInteractive && (
         <div className="absolute inset-0 z-30 pointer-events-none">
-          {/* Top-Left: Audio Toggle + Share Link Button */}
+          {/* Top-Left: Audio Toggle + Day/Night Theme Switch + Share Link Button */}
           <div
-            className={`absolute left-3 z-30 flex items-center gap-2 pointer-events-auto ${
+            className={`absolute left-3 z-30 flex items-center gap-1.5 sm:gap-2 pointer-events-auto ${
               isPhoneFrame ? 'top-10' : 'top-3'
             }`}
           >
             <button
               type="button"
               onClick={onToggleMusic}
-              title={isPlayingMusic ? 'Matikan Musik' : 'Putar Musik'}
-              className={`w-9 h-9 rounded-xl border flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg ${
+              title={
+                isPlayingMusic
+                  ? `Matikan Musik (${oasisAudio.getTrackLabel(timeTheme)})`
+                  : `Putar Musik (${oasisAudio.getTrackLabel(timeTheme)})`
+              }
+              className={`h-9 px-2.5 rounded-xl border flex items-center justify-center gap-1.5 backdrop-blur-md transition-all cursor-pointer shadow-lg ${
                 isPlayingMusic
                   ? 'bg-[#122B38]/90 border-[#E8B858]/70 text-[#FFE29A]'
                   : 'bg-[#0C1B24]/80 border-[#4A6A76] text-[#8AA7B2]'
               }`}
             >
               {isPlayingMusic ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
+              {!isPhoneFrame && isPlayingMusic && (
+                <span className="hidden lg:inline font-pixel text-[8.5px] text-[#FFE8A3]">
+                  ♪ {oasisAudio.getTrackLabel(timeTheme)}
+                </span>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={onToggleTimeTheme}
+              title={isDay ? 'Ganti ke Mode Malam (Oasis Lullaby)' : 'Ganti ke Mode Siang (Morning Meadow)'}
+              className={`w-9 h-9 rounded-xl border flex items-center justify-center backdrop-blur-md transition-all cursor-pointer shadow-lg ${
+                isDay
+                  ? 'bg-[#FFF6DD]/92 border-[#563122] text-[#C97316] hover:bg-[#FFE6A3]'
+                  : 'bg-[#122B38]/90 border-[#E8B858]/70 text-[#FFD166] hover:bg-[#1B3E50]'
+              }`}
+            >
+              {isDay ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
             <button
               type="button"
@@ -665,10 +760,16 @@ export const World25D: React.FC<World25DProps> = ({
               isPhoneFrame ? 'top-[86px]' : 'top-2.5'
             }`}
           >
-            <div className="px-3.5 py-1 rounded-2xl bg-[#0D202A]/82 border-2 border-[#E8B858]/55 backdrop-blur-md shadow-lg flex items-center justify-center">
+            <div
+              className={`px-3.5 py-1 rounded-2xl border-2 backdrop-blur-md shadow-lg flex items-center justify-center ${
+                isDay
+                  ? 'bg-[#1A4252]/82 border-[#FFF1C4]/70'
+                  : 'bg-[#0D202A]/82 border-[#E8B858]/55'
+              }`}
+            >
               <PixelGamerText
                 lines={[`${WEDDING_DATA.couple.groomShort} & ${WEDDING_DATA.couple.brideShort}`]}
-                palette="cream-gold"
+                palette={isDay ? 'warm-peach' : 'cream-gold'}
                 className={isPhoneFrame ? 'h-5 w-auto' : 'h-6 sm:h-7 w-auto'}
               />
             </div>

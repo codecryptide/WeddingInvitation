@@ -4,6 +4,10 @@ Undangan pernikahan interaktif **2.5D Side-Scrolling** bertema **Harvest Moon ×
 
 ## Fitur Utama
 
+- **Dual Tema Hidup (`☀ Siang` ↔ `🌙 Malam`) dengan Musik & Pedesaan Berbeda**:
+  - **Mode Siang (*Morning Meadow*)**: Langit biru cerah berawan bergerak, sinar matahari, kubah Arab cerah & bukit hijau, kincir angin *Harvest Moon* berputar, pagar kayu & bunga liar, kelopak bunga 2.5D, serta melodi pedesaan ceria bawaan.
+  - **Mode Malam (*Oasis Lullaby*)**: Lembah oasis senja berbintang dengan bulan sabit, lentera Fanoos berpendar hangat, kunang-kunang 2.5D, serta melodi Arabian Hijaz yang syahdu.
+  - Mendukung 2 slot MP3 kustom terpisah (`customMusicDayUrl` & `customMusicNightUrl`) di `src/config/weddingData.ts`.
 - **Konsep 2.5D Multi-Layer Parallax Diorama**:
   - Kedalaman visual berlapis (*Z-depth planes*): latar lembah oasis berkabut, siluet pepohonan & kubah Arab, panggung diorama tanah berlumut & perapian bawah tanah (*cutaway*), lentera Fanoos berpendar, hingga partikel kunang-kunang 2.5D.
   - Efek **2.5D Camera Tilt** interaktif (dapat diaktifkan/dinonaktifkan dari toolbar).

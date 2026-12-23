@@ -270,6 +270,66 @@
   animation: walkerStep 0.38s steps(2, end) infinite;
 }
 
+/* Daytime village animations: drifting clouds, spinning Harvest Moon windmill, petals & birds */
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(36px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDrift 18s ease-in-out infinite;
+}
+
+.animate-cloud-med {
+  animation: cloudDrift 13s ease-in-out infinite reverse;
+}
+
+@keyframes windmillSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-windmill {
+  animation: windmillSpin 12s linear infinite;
+}
+
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -15px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate3d(26px, 48px, 0) rotate(140deg);
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(-12px, 110px, 0) rotate(290deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal {
+  animation: petalDrift var(--dur, 8s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
 /* Arabesque subtle geometric tile pattern */
 .arabesque-pattern {
   background-image:

@@ -519,7 +519,43 @@ export const GuestAvatarSprite: React.FC<{
  * Renders thick mossy grass lip, textured pixel brown soil blocks, overhanging green vines,
  * AND subterranean stone-dungeon cutaway rooms with glowing amber hearth, wooden ladder, barrels & gold coins!
  */
-export const MossyDioramaGround: React.FC<{ worldWidth: number }> = ({ worldWidth }) => {
+export const VillageFenceAndFlowers: React.FC<{ worldWidth: number }> = ({ worldWidth }) => {
+  const postCount = Math.ceil(worldWidth / 44);
+  return (
+    <div
+      className="relative select-none pointer-events-none flex items-end"
+      style={{ width: worldWidth, height: 34 }}
+    >
+      {/* Continuous horizontal wooden fence rails */}
+      <div className="absolute inset-x-0 bottom-[18px] h-1.5 bg-[#A46B3E] border-y border-[#5D381C]" />
+      <div className="absolute inset-x-0 bottom-[8px] h-1.5 bg-[#8E5931] border-y border-[#4F2F17]" />
+      {Array.from({ length: postCount }).map((_, idx) => (
+        <div key={idx} className="relative shrink-0" style={{ width: 44, height: 32 }}>
+          {/* Wooden fence post */}
+          <div className="absolute left-1 bottom-0 w-2.5 h-7 bg-[#B87B49] border border-[#5D381C] rounded-t-[1px]" />
+          {/* Little daytime meadow wildflowers between posts */}
+          {idx % 2 === 0 && (
+            <div className="absolute left-5 bottom-0 flex items-end gap-1">
+              <div className="flex flex-col items-center">
+                <div className="w-2 h-2 bg-[#FFE066] border border-[#C98A1A]" />
+                <div className="w-0.5 h-2 bg-[#4C8C2B]" />
+              </div>
+              <div className="flex flex-col items-center">
+                <div className="w-2 h-2 bg-[#FF8FA3] border border-[#B84A62]" />
+                <div className="w-0.5 h-1.5 bg-[#4C8C2B]" />
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export const MossyDioramaGround: React.FC<{ worldWidth: number; isDay?: boolean }> = ({
+  worldWidth,
+  isDay = false,
+}) => {
   const segmentCount = Math.ceil(worldWidth / 320);
 
   return (
@@ -529,10 +565,13 @@ export const MossyDioramaGround: React.FC<{ worldWidth: number }> = ({ worldWidt
     >
       {/* Top sunlit olive-emerald grass ledge + overhanging moss tufts */}
       <div
-        className="w-full h-5 border-t-2 border-[#A7CE56]"
+        className={`w-full h-5 border-t-2 transition-colors duration-500 ${
+          isDay ? 'border-[#C9F06E]' : 'border-[#A7CE56]'
+        }`}
         style={{
-          background:
-            'repeating-linear-gradient(90deg, #6A9434 0px, #6A9434 24px, #7CA53D 24px, #7CA53D 44px, #587D2A 44px, #587D2A 64px)',
+          background: isDay
+            ? 'repeating-linear-gradient(90deg, #6BB33B 0px, #6BB33B 24px, #85C947 24px, #85C947 44px, #5A9D30 44px, #5A9D30 64px)'
+            : 'repeating-linear-gradient(90deg, #6A9434 0px, #6A9434 24px, #7CA53D 24px, #7CA53D 44px, #587D2A 44px, #587D2A 64px)',
         }}
       />
 
@@ -541,18 +580,26 @@ export const MossyDioramaGround: React.FC<{ worldWidth: number }> = ({ worldWidt
         <div
           className="w-full h-full"
           style={{
-            backgroundImage:
-              'repeating-linear-gradient(90deg, #527829 0 12px, #7DA63F 12px 26px, transparent 26px 34px, #628A30 34px 52px, transparent 52px 62px)',
+            backgroundImage: isDay
+              ? 'repeating-linear-gradient(90deg, #5AA032 0 12px, #83C448 12px 26px, transparent 26px 34px, #6BB33B 34px 52px, transparent 52px 62px)'
+              : 'repeating-linear-gradient(90deg, #527829 0 12px, #7DA63F 12px 26px, transparent 26px 34px, #628A30 34px 52px, transparent 52px 62px)',
           }}
         />
       </div>
 
       {/* Rich brown pixel dirt/brick layer (Image 1 signature texture) */}
       <div
-        className="relative w-full h-[148px] -mt-3 border-t-4 border-[#3E2415] overflow-hidden"
+        className="relative w-full h-[148px] -mt-3 border-t-4 border-[#3E2415] overflow-hidden transition-colors duration-500"
         style={{
-          backgroundColor: '#4E301F',
-          backgroundImage: `
+          backgroundColor: isDay ? '#6B432A' : '#4E301F',
+          backgroundImage: isDay
+            ? `
+            linear-gradient(90deg, rgba(46,25,13,0.36) 2px, transparent 2px),
+            linear-gradient(rgba(46,25,13,0.36) 2px, transparent 2px),
+            radial-gradient(circle at 18px 18px, #8A5B3D 6px, transparent 7px),
+            radial-gradient(circle at 46px 38px, #7C5035 7px, transparent 8px)
+          `
+            : `
             linear-gradient(90deg, rgba(28,16,10,0.45) 2px, transparent 2px),
             linear-gradient(rgba(28,16,10,0.45) 2px, transparent 2px),
             radial-gradient(circle at 18px 18px, #6E462E 6px, transparent 7px),

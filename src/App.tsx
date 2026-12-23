@@ -1,12 +1,12 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { Monitor, Smartphone, Sparkles } from 'lucide-react';
+import { Monitor, Moon, Smartphone, Sparkles, Sun } from 'lucide-react';
 import { GuestWish, StationId, WEDDING_DATA } from './config/weddingData';
 import { CoverOverlay } from './components/CoverOverlay';
 import { CharacterSelectOverlay } from './components/CharacterSelectOverlay';
 import { World25D } from './components/World25D';
 import { ActiveModalType, StationModals } from './components/modals/StationModals';
-import { oasisAudio } from './utils/audioEngine';
+import { oasisAudio, TimeTheme } from './utils/audioEngine';
 import { PixelGamerText } from './components/PixelGamerText';
 
 const WISHES_STORAGE_KEY = 'bara_setiani_wishes_v1';
@@ -26,6 +26,7 @@ export default function App() {
     typeof window !== 'undefined' ? window.innerWidth >= 768 : true
   );
   const [desktopMode, setDesktopMode] = useState<'widescreen' | 'phone'>('widescreen');
+  const [timeTheme, setTimeTheme] = useState<TimeTheme>('day');
   const [enable25DTilt, setEnable25DTilt] = useState(true);
 
   // Invitation Progression State
@@ -77,8 +78,28 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  const musicUrls = useMemo(
+    () => ({
+      day: WEDDING_DATA.customMusicDayUrl || undefined,
+      night: WEDDING_DATA.customMusicNightUrl || undefined,
+    }),
+    []
+  );
+
+  const handleSetTimeTheme = (next: TimeTheme) => {
+    setTimeTheme(next);
+    oasisAudio.setTheme(next);
+    if (!oasisAudio.getPlaying()) {
+      oasisAudio.playChime(next === 'day' ? 'day' : 'night');
+    }
+  };
+
+  const handleToggleTimeTheme = () => {
+    handleSetTimeTheme(timeTheme === 'day' ? 'night' : 'day');
+  };
+
   const handleOpenInvitation = () => {
-    oasisAudio.start(WEDDING_DATA.customMusicUrl || undefined);
+    oasisAudio.start(timeTheme, musicUrls);
     setIsPlayingMusic(true);
     oasisAudio.playChime('open');
     setStage('select');
@@ -91,7 +112,7 @@ export default function App() {
   };
 
   const handleToggleMusic = () => {
-    const nowPlaying = oasisAudio.toggle(WEDDING_DATA.customMusicUrl || undefined);
+    const nowPlaying = oasisAudio.toggle(timeTheme, musicUrls);
     setIsPlayingMusic(nowPlaying);
   };
 
@@ -138,6 +159,8 @@ export default function App() {
         wishes={wishes}
         isPlayingMusic={isPlayingMusic}
         onToggleMusic={handleToggleMusic}
+        timeTheme={timeTheme}
+        onToggleTimeTheme={handleToggleTimeTheme}
         enable25DTilt={enable25DTilt}
         isPhoneFrame={isPhoneFrameActive}
         isInteractive={stage === 'playing' && activeModal === null}
@@ -150,6 +173,8 @@ export default function App() {
             guestName={guestName}
             onOpen={handleOpenInvitation}
             isPhoneFrame={isPhoneFrameActive}
+            timeTheme={timeTheme}
+            onToggleTimeTheme={handleToggleTimeTheme}
           />
         )}
       </AnimatePresence>
@@ -192,8 +217,34 @@ export default function App() {
             </span>
           </div>
 
-          {/* Instant Desktop Widescreen <-> Phone Frame Switcher */}
+          {/* Instant Day/Night + Desktop/Phone Switchers */}
           <div className="flex items-center gap-2">
+            {/* Day / Night Theme Switch */}
+            <div className="inline-flex items-center rounded-lg bg-[#0E222D] border border-[#E8B858]/40 p-0.5">
+              <button
+                type="button"
+                onClick={() => handleSetTimeTheme('day')}
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                  timeTheme === 'day'
+                    ? 'bg-[#FFE082] text-[#2B1B10] shadow'
+                    : 'text-[#A8C6CF] hover:text-white'
+                }`}
+              >
+                <Sun className="w-3.5 h-3.5" /> Siang
+              </button>
+              <button
+                type="button"
+                onClick={() => handleSetTimeTheme('night')}
+                className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                  timeTheme === 'night'
+                    ? 'bg-[#2C5A70] text-[#FFE8A3] shadow'
+                    : 'text-[#A8C6CF] hover:text-white'
+                }`}
+              >
+                <Moon className="w-3.5 h-3.5" /> Malam
+              </button>
+            </div>
+
             <div className="inline-flex items-center rounded-lg bg-[#0E222D] border border-[#E8B858]/40 p-0.5">
               <button
                 type="button"
@@ -229,12 +280,14 @@ export default function App() {
                   : 'bg-[#0C1C25] border-[#33505E] text-[#7B9AA4]'
               }`}
             >
-              <Sparkles className="w-3 h-3" /> 2.5D Tilt: {enable25DTilt ? 'ON' : 'OFF'}
+              <Sparkles className="w-3 h-3" /> 2.5D: {enable25DTilt ? 'ON' : 'OFF'}
             </button>
           </div>
 
           <div className="hidden xl:flex items-center gap-2 text-[10px] text-[#83A7B2] font-pixel">
-            <span>Scroll / Drag / ← → untuk berjalan · Enter untuk buka</span>
+            <span>
+              ♪ {oasisAudio.getTrackLabel(timeTheme)} · Scroll / ← → berjalan
+            </span>
           </div>
         </header>
       )}
@@ -244,13 +297,25 @@ export default function App() {
         {isPhoneFrameActive ? (
           /* === SLEEK PHONE FRAME MODE ON DESKTOP === */
           <div className="relative w-full h-full flex items-center justify-center p-4 overflow-hidden">
-            {/* Ambient Twilight Starry Oasis Backdrop behind Phone Frame */}
-            <img
-              src="./assets/images/world-bg-oasis.jpg"
-              alt=""
-              className="absolute inset-0 w-full h-full object-cover pixelated blur-md opacity-30 scale-110 pointer-events-none"
-            />
-            <div className="absolute inset-0 bg-gradient-to-br from-[#07131B]/85 via-[#0F2430]/70 to-[#07131B]/90 pointer-events-none" />
+            {/* Ambient Day / Night Backdrop behind Phone Frame */}
+            {timeTheme === 'day' ? (
+              <div
+                className="absolute inset-0 pointer-events-none transition-all duration-500"
+                style={{
+                  background:
+                    'linear-gradient(145deg, #1E5770 0%, #2C778D 45%, #2D5A3D 100%)',
+                }}
+              />
+            ) : (
+              <>
+                <img
+                  src="./assets/images/world-bg-oasis.jpg"
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover pixelated blur-md opacity-30 scale-110 pointer-events-none"
+                />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#07131B]/85 via-[#0F2430]/70 to-[#07131B]/90 pointer-events-none" />
+              </>
+            )}
 
             {/* Decorative side info card on wide monitors */}
             <div className="hidden lg:flex flex-col gap-3 max-w-[270px] mr-10 relative z-10 text-left">

@@ -102,10 +102,14 @@ export const WEDDING_DATA = {
   hijriDate: '15 Dzulhijjah 1448 H',
 
   /**
-   * Opsional: isi dengan './assets/audio/bgm.mp3' jika Anda ingin memakai file MP3 sendiri.
-   * Jika kosong (""), aplikasi otomatis memutar melodi Arabian Oasis × Harvest Moon bawaan (Web Audio API).
+   * Opsional: isi dengan file MP3 masing-masing tema jika ingin memakai musik sendiri
+   * (misal './assets/audio/day-meadow.mp3' & './assets/audio/night-oasis.mp3').
+   * Jika kosong (""), aplikasi otomatis memutar 2 melodi bawaan berbeda:
+   * - Siang: "Morning Meadow" (ceria khas pedesaan Harvest Moon)
+   * - Malam: "Oasis Lullaby" (syahdu bernuansa Arabian Hijaz)
    */
-  customMusicUrl: '',
+  customMusicDayUrl: '',
+  customMusicNightUrl: '',
 
   quote: {
     bismillah: 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ',
