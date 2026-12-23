@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-pixel: 'Silkscreen', monospace;
+    --font-display: 'Cinzel Decorative', Georgia, serif;
+    --font-arabic: 'Amiri', serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #0e202a;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Crisp pixel-art borders & retro buttons */
+.pixel-box {
+  box-shadow:
+    inset 0 2px 0 rgba(255, 232, 179, 0.35),
+    inset 0 -3px 0 rgba(12, 23, 30, 0.55),
+    0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.pixel-btn {
+  position: relative;
+  border: 2px solid #2b1d12;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.3),
+    0 4px 0 #1b120b,
+    0 8px 18px rgba(0, 0, 0, 0.4);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.pixel-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.pixel-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    0 1px 0 #1b120b,
+    0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* 2.5D Perspective World Helpers */
+.scene-3d {
+  perspective: 1100px;
+  perspective-origin: 50% 52%;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Active glowing interactive world station */
+.station-glow {
+  filter:
+    drop-shadow(0 0 6px rgba(255, 217, 118, 0.95))
+    drop-shadow(0 0 18px rgba(245, 166, 35, 0.65));
+}
+
+.station-idle-hover:hover {
+  filter:
+    drop-shadow(0 0 5px rgba(255, 226, 148, 0.85))
+    drop-shadow(0 0 14px rgba(245, 166, 35, 0.5));
+}
+
+/* Warm glowing lantern / hearth ambience */
+@keyframes lanternFlicker {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.09);
+  }
+}
+
+.animate-lantern {
+  animation: lanternFlicker 3.2s ease-in-out infinite;
+}
+
+@keyframes floatBob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-bob {
+  animation: floatBob 2.6s ease-in-out infinite;
+}
+
+@keyframes fireflyDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0.2;
+  }
+  35% {
+    opacity: 0.95;
+  }
+  65% {
+    transform: translate3d(18px, -26px, 0) scale(1.15);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(-10px, -48px, 0) scale(0.7);
+    opacity: 0.15;
+  }
+}
+
+.animate-firefly {
+  animation: fireflyDrift var(--dur, 7s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Harvest Moon Patrolling Animals */
+@keyframes chickPatrol {
+  0% {
+    transform: translateX(0px) scaleX(1);
+  }
+  47% {
+    transform: translateX(74px) scaleX(1);
+  }
+  50% {
+    transform: translateX(74px) scaleX(-1);
+  }
+  97% {
+    transform: translateX(0px) scaleX(-1);
+  }
+  100% {
+    transform: translateX(0px) scaleX(1);
+  }
+}
+
+.animate-chick-patrol {
+  animation: chickPatrol 6.5s linear infinite;
+}
+
+@keyframes catPatrol {
+  0% {
+    transform: translateX(0px) scaleX(-1);
+  }
+  46% {
+    transform: translateX(-86px) scaleX(-1);
+  }
+  50% {
+    transform: translateX(-86px) scaleX(1);
+  }
+  96% {
+    transform: translateX(0px) scaleX(1);
+  }
+  100% {
+    transform: translateX(0px) scaleX(-1);
+  }
+}
+
+.animate-cat-patrol {
+  animation: catPatrol 8s linear infinite;
+}
+
+@keyframes walkerStep {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-4px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+.animate-walk-bob {
+  animation: walkerStep 0.38s steps(2, end) infinite;
+}
+
+/* Arabesque subtle geometric tile pattern */
+.arabesque-pattern {
+  background-image:
+    radial-gradient(circle at 12px 12px, rgba(232, 184, 88, 0.12) 1.5px, transparent 1.6px),
+    radial-gradient(circle at 0px 0px, rgba(232, 184, 88, 0.08) 1.5px, transparent 1.6px);
+  background-size: 24px 24px;
+}
+
+/* Custom sleek scrollbar for modals & guestbook */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 33, 43, 0.25);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(217, 169, 78, 0.55);
+  border-radius: 999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(232, 184, 88, 0.85);
+}
+
+/* Hide scrollbars on invisible scroll driver */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
