@@ -4,6 +4,7 @@ import { MailOpen, Sparkles } from 'lucide-react';
 import { WEDDING_DATA } from '../config/weddingData';
 import { CountdownTimer } from './CountdownTimer';
 import { FanoosLanternSprite } from './sprites/PixelWorldArt';
+import { PixelGamerText } from './PixelGamerText';
 
 interface CoverOverlayProps {
   guestName: string;
@@ -43,29 +44,39 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({
         <FanoosLanternSprite className="w-7 h-12 sm:w-9 sm:h-14" />
       </div>
 
-      {/* Top Calligraphy & Title */}
+      {/* Top Calligraphy & Pixel Gamer 3D Couple Wordmark */}
       <motion.div
         initial={{ y: -18, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.1 }}
-        className="relative z-10 flex flex-col items-center mt-1"
+        className="relative z-10 flex flex-col items-center mt-1 w-full"
       >
-        <p className="font-arabic text-lg sm:text-xl text-[#FFE29A] drop-shadow">
+        <p className="font-arabic text-base sm:text-lg text-[#FFE29A] drop-shadow">
           {WEDDING_DATA.quote.bismillah}
         </p>
-        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#E8B858]/15 border border-[#E8B858]/50 mt-2">
-          <Sparkles className="w-3 h-3 text-[#FFD166]" />
-          <span className="font-pixel text-[9px] sm:text-[10px] tracking-[0.2em] uppercase text-[#FFE8A3]">
-            2.5D Interactive Wedding
+        <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FBF4DF]/95 border-2 border-[#3A2123] shadow-md mt-1.5">
+          <Sparkles className="w-3 h-3 text-[#C9483B]" />
+          <span className="font-pixel text-[8.5px] sm:text-[9.5px] tracking-[0.16em] uppercase text-[#3A2123] font-bold">
+            The Wedding Of
           </span>
         </div>
 
-        <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#FFF8E8] tracking-wide mt-2.5 drop-shadow-[0_4px_12px_rgba(0,0,0,0.85)]">
-          {WEDDING_DATA.couple.groomShort}{' '}
-          <span className="text-[#E8B858]">&amp;</span>{' '}
-          {WEDDING_DATA.couple.brideShort}
+        <h1 className="sr-only">
+          {WEDDING_DATA.couple.groomShort} &amp; {WEDDING_DATA.couple.brideShort}
         </h1>
-        <p className="font-pixel text-[11px] text-[#B8D7DE] tracking-widest mt-1">
+        <div className="mt-2.5 flex justify-center w-full px-2">
+          <PixelGamerText
+            lines={[
+              `${WEDDING_DATA.couple.groomShort} &`,
+              WEDDING_DATA.couple.brideShort,
+            ]}
+            palette="cream-gold"
+            className={isPhoneFrame ? 'w-[220px] max-w-full h-auto' : 'w-[250px] sm:w-[300px] max-w-full h-auto'}
+            ariaLabel={`${WEDDING_DATA.couple.groomShort} & ${WEDDING_DATA.couple.brideShort}`}
+          />
+        </div>
+
+        <p className="font-pixel text-[10px] sm:text-[11px] text-[#FFE8A3] tracking-widest mt-1.5 px-3 py-0.5 rounded-full bg-[#0C1D27]/70 border border-[#E8B858]/40">
           {WEDDING_DATA.dateShort} · {WEDDING_DATA.hijriDate}
         </p>
       </motion.div>
@@ -82,7 +93,9 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({
           <img
             src="./assets/images/bara-setiani-cutout.png"
             alt="Bara & Setiani Pixel Couple"
-            className="w-36 h-36 sm:w-44 sm:h-44 object-contain pixelated animate-float-bob drop-shadow-[0_10px_14px_rgba(0,0,0,0.65)]"
+            className={`${
+              isPhoneFrame ? 'w-28 h-28' : 'w-32 h-32 sm:w-38 sm:h-38'
+            } object-contain pixelated animate-float-bob drop-shadow-[0_10px_14px_rgba(0,0,0,0.65)]`}
           />
         </div>
       </motion.div>
@@ -106,7 +119,7 @@ export const CoverOverlay: React.FC<CoverOverlayProps> = ({
         <button
           type="button"
           onClick={onOpen}
-          className="pixel-btn w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-b from-[#69A83B] to-[#4A7D27] text-[#FFFDF5] font-pixel text-xs sm:text-sm tracking-wider uppercase flex items-center justify-center gap-2.5 cursor-pointer"
+          className="gamer-pill-btn w-full sm:w-auto px-7 py-3 bg-gradient-to-b from-[#D9594C] to-[#B53D34] text-[#FFF8E8] font-display text-base sm:text-lg font-bold tracking-wider uppercase flex items-center justify-center gap-2.5 cursor-pointer"
         >
           <MailOpen className="w-4 h-4" />
           Buka Undangan

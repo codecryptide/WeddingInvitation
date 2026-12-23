@@ -7,6 +7,7 @@ import { CharacterSelectOverlay } from './components/CharacterSelectOverlay';
 import { World25D } from './components/World25D';
 import { ActiveModalType, StationModals } from './components/modals/StationModals';
 import { oasisAudio } from './utils/audioEngine';
+import { PixelGamerText } from './components/PixelGamerText';
 
 const WISHES_STORAGE_KEY = 'bara_setiani_wishes_v1';
 const RSVP_STORAGE_KEY = 'bara_setiani_rsvp_v1';
@@ -181,9 +182,11 @@ export default function App() {
         <header className="shrink-0 z-[100] h-11 px-4 bg-[#08141C]/95 border-b border-[#E8B858]/30 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-[#E8B858] shadow-[0_0_8px_#FFD166]" />
-            <span className="font-display text-xs font-bold tracking-wider text-[#FFF4DC]">
-              Bara &amp; Setiani
-            </span>
+            <PixelGamerText
+              lines={[`${WEDDING_DATA.couple.groomShort} & ${WEDDING_DATA.couple.brideShort}`]}
+              palette="cream-gold"
+              className="h-5 w-auto"
+            />
             <span className="hidden lg:inline font-pixel text-[9px] text-[#7EA6B2] px-2 py-0.5 rounded bg-[#102530] border border-[#244757]">
               2.5D Harvest Moon × Arabesque
             </span>
@@ -250,14 +253,19 @@ export default function App() {
             <div className="absolute inset-0 bg-gradient-to-br from-[#07131B]/85 via-[#0F2430]/70 to-[#07131B]/90 pointer-events-none" />
 
             {/* Decorative side info card on wide monitors */}
-            <div className="hidden lg:flex flex-col gap-3 max-w-[260px] mr-10 relative z-10 text-left">
+            <div className="hidden lg:flex flex-col gap-3 max-w-[270px] mr-10 relative z-10 text-left">
               <span className="font-pixel text-[10px] uppercase tracking-widest text-[#E8B858]">
-                ★ Mobile Frame Preview
+                ★ The Wedding Of
               </span>
-              <h2 className="font-display text-2xl font-bold text-[#FFF6E0] leading-snug">
-                The Wedding of <br />
-                <span className="text-[#E8B858]">Bara &amp; Setiani</span>
-              </h2>
+              <PixelGamerText
+                lines={[
+                  `${WEDDING_DATA.couple.groomShort} &`,
+                  WEDDING_DATA.couple.brideShort,
+                ]}
+                palette="cream-gold"
+                align="left"
+                className="w-[225px] h-auto"
+              />
               <p className="text-xs text-[#B4CFD6] leading-relaxed">
                 Seluruh kontrol navigasi, musik, mini-map, galeri 2.5D, dan modal terkunci rapi di
                 dalam layar ponsel tanpa ada elemen yang keluar batas.

@@ -3,7 +3,8 @@
 @layer base {
   :root {
     --font-pixel: 'Silkscreen', monospace;
-    --font-display: 'Cinzel Decorative', Georgia, serif;
+    --font-display: 'Pixelify Sans', 'Silkscreen', monospace;
+    --font-arcade: 'Press Start 2P', 'Silkscreen', monospace;
     --font-arabic: 'Amiri', serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
@@ -27,6 +28,65 @@
 
 .font-display {
   font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+
+.font-arcade {
+  font-family: var(--font-arcade);
+}
+
+/* Chunky 3D-extruded Pixel Gamer text effect matching user's uploaded reference */
+.gamer-text-3d {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff6dc;
+  -webkit-text-stroke: 1.5px #3a2123;
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 0 #3a2123,
+    1px 3px 0 #3a2123,
+    2px 4px 0 #2b1719,
+    0 6px 12px rgba(0, 0, 0, 0.55);
+}
+
+.gamer-text-3d-sm {
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #fff5d6;
+  -webkit-text-stroke: 1px #3a2123;
+  paint-order: stroke fill;
+  text-shadow:
+    0 1.5px 0 #3a2123,
+    1px 2.5px 0 #2b1719;
+}
+
+/* Retro arcade rounded pill button matching START / CONTINUE / OPTIONS in reference */
+.gamer-pill-btn {
+  border: 2.5px solid #442524;
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -3px 0 rgba(45, 22, 20, 0.35),
+    0 4px 0 #381d1d,
+    0 8px 18px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+
+.gamer-pill-btn:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.gamer-pill-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.25),
+    0 1px 0 #381d1d,
+    0 3px 8px rgba(0, 0, 0, 0.35);
 }
 
 .font-arabic {

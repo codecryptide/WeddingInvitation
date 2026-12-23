@@ -232,7 +232,7 @@ const DepthCard25D: React.FC<{
         >
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="font-display text-[11px] sm:text-xs font-bold text-[#FFE8A3] leading-snug line-clamp-2">
+              <p className="gamer-text-3d-sm text-xs sm:text-sm leading-snug line-clamp-2">
                 {item.title}
               </p>
               <p className="text-[10px] text-[#9BC4CD] truncate mt-0.5">{item.subtitle}</p>

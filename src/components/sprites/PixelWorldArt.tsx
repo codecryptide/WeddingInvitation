@@ -1,4 +1,5 @@
 import React from 'react';
+import { PixelGamerText } from '../PixelGamerText';
 
 /**
  * Custom crisp Pixel-Art SVG Sprites inspired directly by:
@@ -341,11 +342,13 @@ export const WeddingEaselSprite: React.FC<{ className?: string; dateShort?: stri
       <rect x="17" y="23" width="3" height="3" fill="#E53935" />
       <rect x="72" y="23" width="3" height="3" fill="#E53935" />
     </svg>
-    <div className="absolute inset-x-3 top-7 flex flex-col items-center text-center pointer-events-none">
-      <span className="font-pixel text-[8px] tracking-wider text-[#FFD166] leading-tight">BARA</span>
-      <span className="text-[9px] text-[#FF6B6B] leading-none">♥</span>
-      <span className="font-pixel text-[8px] tracking-wider text-[#FFF5E1] leading-tight">SETIANI</span>
-      <span className="font-pixel text-[6.5px] text-[#9ED8DF] mt-1">{dateShort}</span>
+    <div className="absolute inset-x-3 top-[26px] flex flex-col items-center text-center pointer-events-none">
+      <PixelGamerText
+        lines={['BARA ♥', 'SETIANI']}
+        palette="cream-gold"
+        className="w-[54px] h-auto"
+      />
+      <span className="font-pixel text-[6px] text-[#9ED8DF] mt-0.5">{dateShort}</span>
     </div>
   </div>
 );

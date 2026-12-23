@@ -24,6 +24,7 @@ import { CountdownTimer } from '../CountdownTimer';
 import { Gallery25D } from '../Gallery25D';
 import { buildGoogleCalendarUrl, downloadWeddingIcs } from '../../utils/calendar';
 import { oasisAudio } from '../../utils/audioEngine';
+import { PixelGamerText } from '../PixelGamerText';
 
 export type ActiveModalType = StationId | 'share' | null;
 
@@ -163,7 +164,7 @@ export const StationModals: React.FC<StationModalsProps> = ({
                 <p className="font-pixel text-[9px] uppercase tracking-widest text-[#E8B858] truncate">
                   {modalTitleMap[activeModal].badge}
                 </p>
-                <h3 className="font-display text-base sm:text-lg font-bold text-[#FFF6E0] truncate">
+                <h3 className="gamer-text-3d-sm text-lg sm:text-xl truncate">
                   {modalTitleMap[activeModal].title}
                 </h3>
               </div>
@@ -202,11 +203,13 @@ export const StationModals: React.FC<StationModalsProps> = ({
                     </p>
                   </div>
 
-                  <div className="pt-1">
-                    <p className="font-display text-2xl font-bold text-[#FFE8A3]">
-                      {WEDDING_DATA.couple.groomShort} &amp; {WEDDING_DATA.couple.brideShort}
-                    </p>
-                    <p className="font-pixel text-xs text-[#A9CAD3] mt-1">
+                  <div className="pt-1 flex flex-col items-center">
+                    <PixelGamerText
+                      lines={[`${WEDDING_DATA.couple.groomShort} & ${WEDDING_DATA.couple.brideShort}`]}
+                      palette="cream-gold"
+                      className="h-8 sm:h-10 w-auto max-w-full"
+                    />
+                    <p className="font-pixel text-xs text-[#A9CAD3] mt-1.5">
                       {WEDDING_DATA.dateFull} · {WEDDING_DATA.hijriDate}
                     </p>
                   </div>
@@ -723,12 +726,19 @@ export const StationModals: React.FC<StationModalsProps> = ({
                     />
                   </div>
 
+                  {/* Couple Pixel Gamer Display Wordmark */}
+                  <PixelGamerText
+                    lines={[`${WEDDING_DATA.couple.groomShort} & ${WEDDING_DATA.couple.brideShort}`]}
+                    palette="cream-gold"
+                    className="h-8 sm:h-9 w-auto max-w-full"
+                  />
+
                   <div className="space-y-3 w-full">
                     <div className="rounded-xl border border-[#E8B858]/35 bg-[#0F2430]/90 p-3.5">
                       <p className="font-pixel text-[9px] uppercase text-[#E8B858]">
                         Mempelai Pria
                       </p>
-                      <h4 className="font-display text-lg font-bold text-[#FFF6E0] mt-0.5">
+                      <h4 className="gamer-text-3d-sm text-lg sm:text-xl mt-0.5">
                         {WEDDING_DATA.couple.groomFull}
                       </h4>
                       <p className="text-xs text-[#B4D0D7] mt-1">
@@ -746,7 +756,7 @@ export const StationModals: React.FC<StationModalsProps> = ({
                       <p className="font-pixel text-[9px] uppercase text-[#E8B858]">
                         Mempelai Wanita
                       </p>
-                      <h4 className="font-display text-lg font-bold text-[#FFF6E0] mt-0.5">
+                      <h4 className="gamer-text-3d-sm text-lg sm:text-xl mt-0.5">
                         {WEDDING_DATA.couple.brideFull}
                       </h4>
                       <p className="text-xs text-[#B4D0D7] mt-1">

@@ -24,7 +24,7 @@ export const CharacterSelectOverlay: React.FC<CharacterSelectOverlayProps> = ({ 
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E8B858]/15 border border-[#E8B858]/40 text-[#FFE29A] font-pixel text-[9px] uppercase tracking-wider">
           <Sparkles className="w-3 h-3" /> Character Select
         </div>
-        <h2 className="font-display text-2xl font-bold text-[#FFF7E6] mt-3">
+        <h2 className="gamer-text-3d text-2xl sm:text-3xl mt-3">
           Pilih Karaktermu
         </h2>
         <p className="text-xs text-[#A8C7D0] mt-1.5 leading-relaxed">

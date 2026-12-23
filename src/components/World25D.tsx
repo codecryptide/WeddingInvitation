@@ -34,6 +34,7 @@ import {
   WeddingEaselSprite,
 } from './sprites/PixelWorldArt';
 import { oasisAudio } from '../utils/audioEngine';
+import { PixelGamerText } from './PixelGamerText';
 
 interface World25DProps {
   gender: 'male' | 'female';
@@ -658,18 +659,18 @@ export const World25D: React.FC<World25DProps> = ({
             </button>
           </div>
 
-          {/* Top-Center: Floating Title Emblem (safely below Dynamic Island in Phone Frame) */}
+          {/* Top-Center: Floating Pixel Gamer Title Emblem (safely below Dynamic Island in Phone Frame) */}
           <div
             className={`absolute left-1/2 -translate-x-1/2 z-20 pointer-events-none text-center ${
-              isPhoneFrame ? 'top-[84px]' : 'top-3'
+              isPhoneFrame ? 'top-[86px]' : 'top-2.5'
             }`}
           >
-            <div className="px-3.5 py-1 rounded-full bg-[#0D202A]/82 border border-[#E8B858]/50 backdrop-blur-md shadow-lg">
-              <p className="font-display text-xs sm:text-sm font-bold text-[#FFF6E0] tracking-wide whitespace-nowrap">
-                {WEDDING_DATA.couple.groomShort}{' '}
-                <span className="text-[#E8B858]">&amp;</span>{' '}
-                {WEDDING_DATA.couple.brideShort}
-              </p>
+            <div className="px-3.5 py-1 rounded-2xl bg-[#0D202A]/82 border-2 border-[#E8B858]/55 backdrop-blur-md shadow-lg flex items-center justify-center">
+              <PixelGamerText
+                lines={[`${WEDDING_DATA.couple.groomShort} & ${WEDDING_DATA.couple.brideShort}`]}
+                palette="cream-gold"
+                className={isPhoneFrame ? 'h-5 w-auto' : 'h-6 sm:h-7 w-auto'}
+              />
             </div>
           </div>
 
